@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĀMA Hotels — Multi-Cuisine Restaurant · Machilipatnam</title>
+  <meta name="description" content="ĀMA Hotels, a unit of Vani Caterers in Machilipatnam, serving South Indian, North Indian, Tandoori, Biryanis, Chinese, and signature mocktails daily from 11:45 AM to 11:00 PM." />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Ambient Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="ĀMA Hotels Home">
+        <img src="assets/ama-logo.jpg" alt="ĀMA Hotels Official Logo" class="brand-logo-img" />
+        <span class="brand-text">
+          <strong>ĀMA Hotels</strong>
+          <small>A Unit of VFPPL · Machilipatnam</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#showcase-3d">3D Tasting Table</a>
+        <a href="#story">Our Story</a>
+        <button type="button" class="nav-link-btn" data-open-menu-book>Menu Book</button>
+        <a href="#gallery">Dining Spaces</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-gold btn-sm" id="open-menu-header" data-open-menu-book type="button">
+          The Menu
+        </button>
+        <button class="btn btn-outline btn-sm" id="open-reserve-header" type="button">
+          Reserve a Table
+        </button>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false" type="button">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav">
+      <a href="#showcase-3d" class="mobile-link">3D Tasting Table</a>
+      <a href="#story" class="mobile-link">Our Story</a>
+      <button type="button" class="mobile-link mobile-menu-book-btn" data-open-menu-book>Open Menu Book</button>
+      <a href="#gallery" class="mobile-link">Dining Spaces</a>
+      <a href="#visit" class="mobile-link">Visit &amp; Hours</a>
+      <button class="btn btn-gold mobile-reserve-btn" id="open-reserve-mobile" type="button">
+        Book Your Table
+      </button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO SECTION WITH 3D WEBGL ATMOSPHERE & 3D PARALLAX FRAME -->
+    <section class="hero" id="hero">
+      <canvas id="hero-webgl" aria-hidden="true"></canvas>
+      <div class="hero-backdrop">
+        <img src="assets/real-hall-jali.jpg" alt="Interior dining hall of ĀMA Hotels with illuminated jali wall and teal banquette seating" class="hero-bg-img" />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">
+            <span class="dot"></span>
+            Machilipatnam · A Unit of Vani Caterers
+          </p>
+          <h1 class="hero-title">
+            Warm Hospitality Meets <em>Multi-Cuisine Craft</em>
+          </h1>
+          <p class="hero-subtitle">
+            Opened two years ago in Srinivas Nagar Colony, <strong>ĀMA Hotels</strong> brings together South Indian coastal specialties, North Indian &amp; Tandoori classics, aromatic biryanis, and Chinese dishes—prepared with disciplined kitchen hygiene and heartfelt service.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn btn-gold" id="open-reserve-hero" type="button">
+              <span>Reserve a Table</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button class="btn btn-outline" id="open-menu-hero" data-open-menu-book type="button">
+              Open 3D Menu Book
+            </button>
+            <a href="#showcase-3d" class="btn btn-ghost">
+              3D Tasting Table
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-value">2+ Yrs</span>
+              <span class="metric-label">Fresh Dining Legacy</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-value">3 Cuisines</span>
+              <span class="metric-label">South · North · Chinese</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-value">11:45–11</span>
+              <span class="metric-label">Open Everyday</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Floating Hero Card -->
+        <div class="hero-visual reveal-delay">
+          <div class="tilt-card hero-feature-card" data-tilt data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <div class="card-badge-3d">Signature Tandoori · Machilipatnam</div>
+            <div class="hero-card-img-wrap">
+              <img src="assets/real-tikka.jpg" alt="Freshly charred Tandoori Angara Tikka served at ĀMA Hotels" />
+            </div>
+            <div class="hero-card-caption">
+              <div>
+                <span class="caption-tag">Tandoori Veg Starter</span>
+                <h3>Paneer Angara Tikka</h3>
+              </div>
+              <span class="caption-price">₹310</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#showcase-3d" class="scroll-cue" aria-label="Scroll to 3D Tasting Table">
+        <span>Scroll to Explore</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <!-- INTERACTIVE 3D TASTING STAGE (THREE.JS + CONTROLS) -->
+    <section class="showcase-section" id="showcase-3d">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="eyebrow"><span class="dot"></span> Interactive 3D Culinary Stage</p>
+          <h2>Inspect Our <em>Signature Specialties</em> in 3D</h2>
+          <p class="section-desc">
+            Drag anywhere on the pedestal to rotate 360°, lift or lower the brass cloche, and explore four signature favorites from the ĀMA Hotels kitchen.
+          </p>
+        </div>
+
+        <div class="stage-layout">
+          <!-- Left: Interactive 3D WebGL Viewport -->
+          <div class="stage-viewport-wrap">
+            <div class="stage-canvas-box" id="stage-canvas-box">
+              <canvas id="dish-3d-canvas"></canvas>
+
+              <!-- 3D HUD Overlays -->
+              <div class="stage-hud-top">
+                <span class="hud-pill" id="hud-course-badge">Special 01 · Tandoori</span>
+                <span class="hud-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2a10 10 0 1 0 10 10M22 2l-5 5M22 2v5h-5"/>
+                  </svg>
+                  Drag to orbit · Scroll to zoom
+                </span>
+              </div>
+
+              <div class="stage-controls-bar">
+                <button class="stage-ctrl-btn active" id="btn-toggle-cloche" type="button" title="Lift or lower the brass cloche">
+                  <span class="ctrl-dot"></span>
+                  <span id="cloche-btn-label">Lower Brass Cloche</span>
+                </button>
+                <button class="stage-ctrl-btn" id="btn-auto-rotate" type="button" aria-pressed="true">
+                  Auto-Orbit: On
+                </button>
+                <button class="stage-ctrl-btn" id="btn-reset-view" type="button">
+                  Reset Angle
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Course Selector & Flavor Telemetry -->
+          <div class="stage-details-panel">
+            <div class="dish-switcher" role="tablist" aria-label="Select Signature Dish">
+              <button class="dish-tab active" data-dish="0" role="tab" aria-selected="true" type="button">
+                <span class="tab-num">01</span>
+                <span class="tab-name">Paneer Angara Tikka</span>
+              </button>
+              <button class="dish-tab" data-dish="1" role="tab" aria-selected="false" type="button">
+                <span class="tab-num">02</span>
+                <span class="tab-name">Apollo Fish Biryani</span>
+              </button>
+              <button class="dish-tab" data-dish="2" role="tab" aria-selected="false" type="button">
+                <span class="tab-num">03</span>
+                <span class="tab-name">Kadai Mutton</span>
+              </button>
+              <button class="dish-tab" data-dish="3" role="tab" aria-selected="false" type="button">
+                <span class="tab-num">04</span>
+                <span class="tab-name">Citrus Mint Mocktail</span>
+              </button>
+            </div>
+
+            <div class="dish-spotlight-card">
+              <div class="spotlight-meta">
+                <span class="diet-pill veg-tag" id="spotlight-diet">Tandoori · Veg</span>
+                <span class="spotlight-price" id="spotlight-price">₹310</span>
+              </div>
+              <h3 id="spotlight-title">Paneer Angara Tikka</h3>
+              <p class="spotlight-desc" id="spotlight-desc">
+                Cubes of soft paneer marinated in smoky red chili, roasted cumin, and hung curd, charred in the tandoor and garnished with fresh herbs and crisp salad.
+              </p>
+
+              <div class="flavor-bars">
+                <div class="flavor-row">
+                  <span>Spice Warmth</span>
+                  <div class="bar-track"><div class="bar-fill" id="bar-warmth" style="width: 76%"></div></div>
+                  <span class="bar-val" id="val-warmth">76%</span>
+                </div>
+                <div class="flavor-row">
+                  <span>Tandoor Aroma</span>
+                  <div class="bar-track"><div class="bar-fill" id="bar-aroma" style="width: 92%"></div></div>
+                  <span class="bar-val" id="val-aroma">92%</span>
+                </div>
+                <div class="flavor-row">
+                  <span>Richness</span>
+                  <div class="bar-track"><div class="bar-fill" id="bar-richness" style="width: 85%"></div></div>
+                  <span class="bar-val" id="val-richness">85%</span>
+                </div>
+              </div>
+
+              <div class="pairing-box">
+                <span class="pairing-label">Recommended Accompaniment</span>
+                <p id="spotlight-pairing">Butter Naan, Mint Chutney &amp; Chilled Citrus Mint Cooler</p>
+              </div>
+
+              <div class="spotlight-actions">
+                <button class="btn btn-gold btn-sm" id="reserve-with-dish" type="button">
+                  Reserve Table for This
+                </button>
+                <a href="https://amahotels.in" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                  Live Menu on amahotels.in ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY & PHILOSOPHY -->
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-media reveal">
+          <div class="tilt-card story-photo-frame" data-tilt data-tilt-max="8">
+            <div class="tilt-glare"></div>
+            <img src="assets/real-lounge.jpg" alt="Inside ĀMA Hotels dining lounge with gold floral accent wall and plush seating" />
+            <div class="story-floating-quote">
+              <p>“Built on trust, consistency, and a deep respect for good, hygienic food.”</p>
+              <span>— ĀMA Hotels · A Unit of Vani Caterers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-content reveal">
+          <p class="eyebrow"><span class="dot"></span> Our Story &amp; Standards</p>
+          <h2>A Fresh Dining Destination Backed by <em>Vani Caterers</em></h2>
+          <p class="lead">
+            Started around two years ago in Edepalli, Srinivas Nagar Colony, Machilipatnam, ĀMA Hotels was created to bring dependable multi-cuisine dining and welcoming family comfort under one roof.
+          </p>
+          <p>
+            Operating as a proud unit of Vani Caterers, our kitchen follows disciplined hygiene, standardized preparation, and authentic recipes—whether you are dropping in for an everyday lunch, an evening tandoori dinner, or celebrating a special occasion with family and friends.
+          </p>
+
+          <div class="heritage-pillars">
+            <div class="pillar">
+              <span class="pillar-num">01</span>
+              <div>
+                <h4>South, North &amp; Chinese</h4>
+                <p>From Andhra Prawns Curry and Apollo Fish Biryani to Paneer Angara Tikka and Chinese starters.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">02</span>
+              <div>
+                <h4>Disciplined Kitchen Hygiene</h4>
+                <p>Standardized preparation systems and fresh ingredients powered by Vani Caterers’ standards.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">03</span>
+              <div>
+                <h4>Comfort for Every Gathering</h4>
+                <p>Clean, modern dining halls with teal banquettes and lounge seating for families, professionals, and parties.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D MENU BOOK INVITATION SECTION -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="menu-book-teaser">
+          <!-- Left: 3D Closed Leather & Brass Menu Book -->
+          <div class="closed-book-stage reveal">
+            <button type="button" class="closed-book-3d tilt-card" id="open-menu-cover-btn" data-open-menu-book data-tilt data-tilt-max="12" aria-label="Open ĀMA Hotels 3D Menu Book">
+              <div class="tilt-glare"></div>
+              <div class="book-cover-spine"></div>
+              <div class="book-cover-pages"></div>
+              <div class="book-cover-face">
+                <div class="cover-filigree-border">
+                  <span class="cover-top-tag">VFPPL · Machilipatnam</span>
+                  <img src="assets/ama-logo.jpg" alt="ĀMA Hotels Logo" class="cover-logo-img" />
+                  <h3>Official Menu Book</h3>
+                  <p class="cover-sub">24 Sections · 528 Multi-Cuisine Dishes</p>
+                  <span class="cover-cta-pill">Click or Drag Page to Flip →</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right: Chapter Jump Shortcuts -->
+          <div class="menu-teaser-info reveal">
+            <p class="eyebrow"><span class="dot"></span> Interactive 3D Menu Book</p>
+            <h2>Turn Every Page of Our <em>21-Page Menu</em></h2>
+            <p class="section-desc">
+              Click <strong>The Menu</strong> or open the book to browse all <strong>528 authentic dishes</strong> across 24 sections in a realistic page-turning book experience—complete with exact ₹ prices, Veg/Non-Veg markers, and instant dish search.
+            </p>
+
+            <div class="chapter-shortcut-grid">
+              <button type="button" class="chapter-shortcut" data-open-menu-chapter="beverages">
+                <span>01</span>
+                <strong>Beverages &amp; Mocktails</strong>
+              </button>
+              <button type="button" class="chapter-shortcut" data-open-menu-chapter="soups-salads">
+                <span>02</span>
+                <strong>Soups &amp; Salads</strong>
+              </button>
+              <button type="button" class="chapter-shortcut" data-open-menu-chapter="starters">
+                <span>03</span>
+                <strong>Starters &amp; Tandoori</strong>
+              </button>
+              <button type="button" class="chapter-shortcut" data-open-menu-chapter="continental">
+                <span>04</span>
+                <strong>Pizzas, Pasta &amp; Burgers</strong>
+              </button>
+              <button type="button" class="chapter-shortcut" data-open-menu-chapter="curries">
+                <span>05</span>
+                <strong>Curries &amp; Rotis</strong>
+              </button>
+              <button type="button" class="chapter-shortcut" data-open-menu-chapter="biryanis-rice">
+                <span>06</span>
+                <strong>Biryanis, Pulav &amp; Wok</strong>
+              </button>
+              <button type="button" class="chapter-shortcut" data-open-menu-chapter="desserts">
+                <span>07</span>
+                <strong>Desserts &amp; Ice Creams</strong>
+              </button>
+            </div>
+
+            <div class="teaser-actions">
+              <button type="button" class="btn btn-gold" data-open-menu-book>
+                Open Menu Book
+              </button>
+              <a href="https://amahotels.in" target="_blank" rel="noopener" class="btn btn-outline">
+                Order Online at amahotels.in ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DINING SPACES & PHOTO GALLERY (3D TILT + LIGHTBOX) -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header split reveal">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Inside ĀMA Hotels</p>
+            <h2>Modern Dining Spaces <em>&amp; Real Plates</em></h2>
+          </div>
+          <p class="section-desc">
+            Step inside our Machilipatnam dining rooms—featuring illuminated jali accents, teal banquette booths, floral gold lounge seating, and freshly plated specialties.
+          </p>
+        </div>
+
+        <div class="gallery-bento">
+          <figure class="gallery-card gallery-wide tilt-card" data-tilt data-tilt-max="6" data-gallery-index="0" tabindex="0">
+            <div class="tilt-glare"></div>
+            <img src="assets/real-hall-jali.jpg" alt="Main Dining Hall at ĀMA Hotels with illuminated botanical jali panel" loading="lazy" />
+            <figcaption>
+              <span class="space-tag">Main Dining Hall · Machilipatnam</span>
+              <h3>Illuminated Jali &amp; Booths</h3>
+              <p>Comfortable teal banquette seating and warm pendant lighting for families and groups.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-tall tilt-card" data-tilt data-tilt-max="7" data-gallery-index="1" tabindex="0">
+            <div class="tilt-glare"></div>
+            <img src="assets/real-lounge.jpg" alt="Family & Group Lounge at ĀMA Hotels with floral gold wall" loading="lazy" />
+            <figcaption>
+              <span class="space-tag">Family &amp; Party Lounge</span>
+              <h3>The Gold Lounge</h3>
+              <p>Plush armchairs, textured floral gold accent walls, and relaxed seating for celebrations.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card tilt-card" data-tilt data-tilt-max="8" data-gallery-index="2" tabindex="0">
+            <div class="tilt-glare"></div>
+            <img src="assets/real-tikka.jpg" alt="Signature Tandoori Tikka platter served at ĀMA Hotels" loading="lazy" />
+            <figcaption>
+              <span class="space-tag">Tandoor Kitchen</span>
+              <h3>Charred Angara Tikka</h3>
+              <p>Served piping hot with carved garnishes and smoky tandoori spices.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card tilt-card" data-tilt data-tilt-max="8" data-gallery-index="3" tabindex="0">
+            <div class="tilt-glare"></div>
+            <img src="assets/real-mocktail.jpg" alt="Chilled Citrus Mint Mocktail at ĀMA Hotels" loading="lazy" />
+            <figcaption>
+              <span class="space-tag">Mocktail Bar</span>
+              <h3>Fresh Citrus Coolers</h3>
+              <p>Vibrant house mocktails garnished with fresh orange and garden mint.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE TABLE RESERVATION & CONCIERGE SECTION -->
+    <section class="reservation-section" id="visit">
+      <div class="container visit-grid">
+        <!-- Left: Location, Hours & Concierge -->
+        <div class="visit-info reveal">
+          <p class="eyebrow"><span class="dot"></span> Visit ĀMA Hotels</p>
+          <h2>Reserve Your <em>Table Today</em></h2>
+          <p class="lead">
+            Open daily for lunch, evening snacks, and family dinner in Machilipatnam. Book ahead for group tables, events, and weekend dining.
+          </p>
+
+          <div class="info-cards-stack">
+            <div class="info-tile">
+              <span class="info-label">Location</span>
+              <p><strong>54VM+JCW, Edepalli, Srinivas Nagar Colony</strong><br />Machilipatnam, Andhra Pradesh 521001</p>
+            </div>
+            <div class="info-tile">
+              <span class="info-label">Opening Hours</span>
+              <p><strong>Open Everyday:</strong> 11:45 AM – 11:00 PM<br /><small>Serving Lunch, Evening Refreshments &amp; Dinner Daily</small></p>
+            </div>
+            <div class="info-tile">
+              <span class="info-label">Phone &amp; Official Contact</span>
+              <p><strong>+91 91215 92121</strong> / <strong>+91 81149 60405</strong><br />amahotels6@gmail.com · <a href="https://amahotels.in" target="_blank" rel="noopener" class="inline-gold-link">amahotels.in</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Booking Form -->
+        <div class="booking-card-wrap reveal">
+          <form class="booking-form" id="inline-booking-form">
+            <div class="form-header">
+              <h3>Instant Table Request</h3>
+              <span class="brass-seal">ĀMA · EST 2024</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="book-name">Guest Name</label>
+                <input type="text" id="book-name" name="name" placeholder="e.g., Sai Kiran" required />
+              </div>
+              <div class="field">
+                <label for="book-phone">Phone / WhatsApp</label>
+                <input type="tel" id="book-phone" name="phone" placeholder="+91 9XXXX XXXXX" required />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="field">
+                <label for="book-date">Date</label>
+                <input type="date" id="book-date" name="date" required />
+              </div>
+              <div class="field">
+                <label for="book-guests">Guests</label>
+                <div class="guest-stepper">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease guests">−</button>
+                  <input type="number" id="book-guests" name="guests" value="2" min="1" max="20" readonly />
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="book-seating">Dining Area</label>
+                <select id="book-seating" name="seating">
+                  <option value="Main Dining Hall">Main Dining Hall</option>
+                  <option value="Teal Banquette Booth">Teal Banquette Booth</option>
+                  <option value="Gold Floral Lounge">Gold Floral Lounge</option>
+                  <option value="Family / Party Table">Family / Party Table</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Preferred Seating Time (11:45 AM – 11:00 PM)</label>
+              <div class="time-slots" id="inline-time-slots">
+                <button type="button" class="time-chip" data-time="12:30 PM">12:30 PM</button>
+                <button type="button" class="time-chip" data-time="1:45 PM">1:45 PM</button>
+                <button type="button" class="time-chip active" data-time="7:00 PM">7:00 PM</button>
+                <button type="button" class="time-chip" data-time="8:30 PM">8:30 PM</button>
+                <button type="button" class="time-chip" data-time="9:45 PM">9:45 PM</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="book-notes">Special Requests or Pre-Order Notes</label>
+              <textarea id="book-notes" name="notes" rows="2" placeholder="Veg/Non-Veg preferences, birthday setup, biryani or tandoori request..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full">
+              Confirm Reservation Pass
+            </button>
+          </form>
+
+          <!-- Confirmed 3D Pass State (hidden until submit) -->
+          <div class="reservation-pass tilt-card" id="reservation-pass" data-tilt data-tilt-max="10" hidden>
+            <div class="tilt-glare"></div>
+            <div class="pass-top">
+              <span class="pass-brand">ĀMA HOTELS · DINING PASS</span>
+              <span class="pass-code" id="pass-code">AMA-2408</span>
+            </div>
+            <h3 id="pass-guest-name">Table Reserved</h3>
+            <p class="pass-sub" id="pass-summary"></p>
+            <div class="pass-details" id="pass-details"></div>
+            <div class="pass-actions">
+              <button class="btn btn-outline btn-sm" id="modify-booking-btn" type="button">Modify Reservation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand footer-brand-row">
+        <img src="assets/ama-logo.jpg" alt="ĀMA Hotels Logo" class="footer-logo-img" />
+        <div>
+          <h3>ĀMA Hotels</h3>
+          <p>A Unit of VFPPL (Vani Foods Professionals Pvt. Ltd.) &amp; Vani Caterers · Edepalli, Machilipatnam · Open Daily 11:45 AM – 11:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#showcase-3d">3D Tasting Table</a>
+        <a href="#story">Our Story</a>
+        <button type="button" class="footer-link-btn" data-open-menu-book>Menu Book</button>
+        <a href="#gallery">Dining Spaces</a>
+        <a href="#visit">Visit &amp; Book</a>
+        <a href="https://amahotels.in" target="_blank" rel="noopener">amahotels.in</a>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 ĀMA Hotels. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SEPARATE INTERACTIVE 3D MENU BOOK VIEW -->
+  <div class="menu-book-overlay" id="menu-book-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="ĀMA Hotels Interactive Menu Book">
+    <div class="book-topbar">
+      <div class="book-topbar-left">
+        <button type="button" class="btn btn-outline btn-sm" id="close-menu-book">
+          ← Back to Website
+        </button>
+        <div class="book-brand-mini">
+          <img src="assets/ama-logo.jpg" alt="ĀMA Hotels" />
+          <span>ĀMA Hotels · Menu Book</span>
+        </div>
+      </div>
+
+      <div class="book-search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input type="search" id="book-search-input" placeholder="Find any dish & flip to its page..." aria-label="Search inside menu book" />
+        <div class="book-search-results" id="book-search-results" hidden></div>
+      </div>
+
+      <div class="book-topbar-right">
+        <div class="book-diet-pills" role="group" aria-label="Highlight Dietary Preference">
+          <button type="button" class="book-diet-btn active" data-book-diet="all">All</button>
+          <button type="button" class="book-diet-btn" data-book-diet="veg"><span class="diet-dot veg"></span> Veg</button>
+          <button type="button" class="book-diet-btn" data-book-diet="non-veg"><span class="diet-dot non-veg"></span> Non-Veg</button>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="book-reserve-btn">Reserve Table</button>
+      </div>
+    </div>
+
+    <!-- Chapter Quick-Jump Tabs -->
+    <div class="book-chapters-bar" id="book-chapters-bar" role="tablist" aria-label="Menu Book Chapters">
+      <!-- Populated dynamically by script.js -->
+    </div>
+
+    <!-- 3D Page-Flipping Book Stage (Hand / Cursor Operated) -->
+    <div class="book-stage-wrap">
+      <div class="book-perspective">
+        <div class="book-volume" id="book-volume">
+          <!-- Spine & Page-Edge Thickness -->
+          <div class="book-spine" aria-hidden="true"></div>
+          <!-- Double-sided 3D sheets injected by script.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Page Controls & Hand-Drag Guide -->
+    <div class="book-bottombar">
+      <button type="button" class="btn btn-outline btn-sm" id="book-prev-btn">← Prev</button>
+      <div class="book-page-status">
+        <span id="book-spread-label">Cover</span>
+        <span class="book-dot-sep">·</span>
+        <span id="book-section-label">ĀMA Hotels Official Menu</span>
+        <span class="book-drag-tip">Drag page left ↔ right with your cursor to flip</span>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" id="book-next-btn">Next →</button>
+    </div>
+  </div>
+
+  <!-- DISH DETAIL 3D QUICK-VIEW MODAL -->
+  <div class="modal-backdrop" id="dish-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-dish-title">
+    <div class="modal-card dish-modal-card">
+      <button class="modal-close" id="close-dish-modal" aria-label="Close dish details" type="button">&times;</button>
+      <div class="dish-modal-body">
+        <div class="dish-modal-img-wrap tilt-card" data-tilt data-tilt-max="10">
+          <div class="tilt-glare"></div>
+          <img id="modal-dish-img" src="" alt="" />
+        </div>
+        <div class="dish-modal-info">
+          <span class="diet-pill" id="modal-dish-diet"></span>
+          <h3 id="modal-dish-title"></h3>
+          <p class="modal-price" id="modal-dish-price"></p>
+          <p class="modal-desc" id="modal-dish-desc"></p>
+          <div class="modal-notes">
+            <strong>Cuisine &amp; Highlights</strong>
+            <p id="modal-dish-spices"></p>
+          </div>
+          <button class="btn btn-gold btn-sm" id="modal-reserve-btn" type="button">
+            Book Table for This Dish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gallery Image Preview">
+    <div class="lightbox-content">
+      <button class="modal-close" id="close-lightbox" aria-label="Close gallery preview" type="button">&times;</button>
+      <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image" type="button">&#8592;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <button class="lightbox-nav next" id="lightbox-next" aria-label="Next image" type="button">&#8594;</button>
+      <div class="lightbox-caption">
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESERVATION QUICK MODAL -->
+  <div class="modal-backdrop" id="reserve-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+    <div class="modal-card reserve-modal-card">
+      <button class="modal-close" id="close-reserve-modal" aria-label="Close reservation dialog" type="button">&times;</button>
+      <p class="eyebrow"><span class="dot"></span> ĀMA Hotels · Machilipatnam</p>
+      <h3 id="reserve-modal-title">Book Your Table</h3>
+      <p class="modal-sub">Open daily 11:45 AM – 11:00 PM. Instant reservation pass issued.</p>
+      <form id="modal-booking-form" class="booking-form compact">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="m-name">Your Name</label>
+            <input type="text" id="m-name" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="m-phone">Phone</label>
+            <input type="tel" id="m-phone" required placeholder="+91 9XXXX XXXXX" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="field">
+            <label for="m-date">Date</label>
+            <input type="date" id="m-date" required />
+          </div>
+          <div class="field">
+            <label for="m-time">Time</label>
+            <select id="m-time">
+              <option>12:30 PM</option>
+              <option>1:45 PM</option>
+              <option selected>7:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:45 PM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m-guests">Guests</label>
+            <select id="m-guests">
+              <option value="2" selected>2 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">8 Guests</option>
+              <option value="12">12+ Group</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="m-seating">Dining Area</label>
+          <select id="m-seating">
+            <option value="Main Dining Hall">Main Dining Hall</option>
+            <option value="Teal Banquette Booth">Teal Banquette Booth</option>
+            <option value="Gold Floral Lounge">Gold Floral Lounge</option>
+            <option value="Family / Party Table">Family / Party Table</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-notes">Dish or Celebration Notes</label>
+          <input type="text" id="m-notes" placeholder="Optional dish request or occasion" />
+        </div>
+        <button type="submit" class="btn btn-gold btn-full">Confirm Table</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Three.js (r128) for Interactive 3D Stage & Ambient WebGL -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
